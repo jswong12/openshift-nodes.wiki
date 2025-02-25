@@ -6,60 +6,58 @@ This page provides the detailed process in converting a worker node in Red Hat O
 * Verify the node is not hosting critical workload
 
 # Node Change Steps
-* Check the node configuration
+1. Check the node configuration
 
-`oc get nodes --show-labels`
+> `oc get nodes --show-labels`
 
-* Cordon the worker node
+2. Cordon the worker node
 
-`oc adm cordon <node-name>`
+> `oc adm cordon <node-name>`
 
-* Drain the node
+3. Drain the node
 
-`oc adm drain <node-name> --ignore-daemonsets --delete-emptydir-data`
+> `oc adm drain <node-name> --ignore-daemonsets --delete-emptydir-data`
 
-* Remove the worker label
+4. Remove the worker label
 
-`oc label node <node-name> node-role.kubernetes.io/worker-`
+> `oc label node <node-name> node-role.kubernetes.io/worker-`
 
-* Add the master label
+5. Add the master label
 
-`oc label node <node-name> node-role.kubernetes.io/master=""`
+> `oc label node <node-name> node-role.kubernetes.io/master=""`
 
-* Taint the node
+6. Taint the node
 
-Adding a taint to the control plane node will prevent workloads from being scheduled.
+> Adding a taint to the control plane node will prevent workloads from being scheduled.
 
-`oc adm taint nodes <node-name> node-role.kubernetes.io/master=:NoSchedule`
+> > `oc adm taint nodes <node-name> node-role.kubernetes.io/master=:NoSchedule`
 
-* Update the machine config pool (optional)
+7. Update the machine config pool (optional)
 
-* Verify the changes
+8. Verify the changes
 
-` oc get nodes --show-labels`
+> `oc get nodes --show-labels`
 
-* Add control plane components
+9. Add control plane components
 
-The control plane components (etcd, API server, scheduler, etc.) should have been added and running automatically.  To verify, run the following:
+> The control plane components (etcd, API server, scheduler, etc.) should have been added and running automatically.  To verify, run the following:
 
-`oc get pods -n openshift-etcd`
+> > `oc get pods -n openshift-etcd`
 
-`oc get pods -n openshift-apiserver`
+> > `oc get pods -n openshift-apiserver`
 
-* Remove the node from the worker machine set (if applicable)
+10. Remove the node from the worker machine set (if applicable)
 
-If a machine set is used for workers, update or delete the machine set to avoid automatic reconversion to a worker node
+> If a machine set is used for workers, update or delete the machine set to avoid automatic reconversion to a worker node
 
-* Uncordon the node to make it schedulable again
+11. Uncordon the node to make it schedulable again
 
-`oc adm uncordon <node-name>`
+> `oc adm uncordon <node-name>`
 
-* Validate the control plane functionality (API server stability, scheduling, etc.)
+12. Validate the control plane functionality (API server stability, scheduling, etc.)
 
-* Monitor the cluster health (optional)
+13. Monitor the cluster health (optional)
 
-`oc get co`
+> `oc get co`
 
-`oc get nodes`
-
-
+> `oc get nodes`
