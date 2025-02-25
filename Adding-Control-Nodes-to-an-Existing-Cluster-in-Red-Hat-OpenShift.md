@@ -6,7 +6,7 @@ This page provides detailed steps to adding Control Nodes to an existing Red Hat
 * Prepare DNS records and load balancer configurations if needed.
 * Ensure the new nodes have network connectivity to the existing cluster and falls within the cluster CIDR
 * Prepare the original Red Hat CoreOS (RHCOS) ISO from the original installation.
-** Note: If the node is being added through the OpenShift Web Console, a new ISO will be generated
+  * Note: If the node is being added through the OpenShift Web Console, a new ISO will be generated
 * Ensure the new nodes have access to the cluster's API and ingress endpoints.
 * Ensure the SSH PEM key is available.
 
