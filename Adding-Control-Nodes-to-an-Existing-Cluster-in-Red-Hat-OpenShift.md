@@ -29,9 +29,18 @@ Depending on the original deployment method (Assisted Installer, IPI, or UPI), t
 9. Boot up the new nodes using the ISO.
 10. When new new node appears in Host Discovery, change it to a "Control Plane" node.
 ![image](https://github.com/user-attachments/assets/bfac9476-7a2c-481a-bb0b-d681cca7f7fe)
-11. Click on "Install ready hosts" to complete the installation.
+11. Click on "Install ready hosts" to complete the installation.  When completed, it should say "Installed" on the status.
+![image](https://github.com/user-attachments/assets/bfce6ac5-75b4-4b90-9b26-0db95034e91f)
+12. Go to the OpenShift web console and approve the join request.
+![image](https://github.com/user-attachments/assets/c80b03ce-1fe9-4838-a312-385dcd744246)
 
-
- 
-
-
+# Using the CLI Installation Method 
+1. Ensure that the kubeconfig is in the .kube direcotry or login via the token.
+2. Download the OpenShift Installer from the OpenShift [Console](https://console.redhat.com/openshift).
+![image](https://github.com/user-attachments/assets/6d319961-decd-40d7-b946-b70a3f452d86)
+2. Copy the "openshift-install" executable to /usr/local/bin and ensure that it is executable and has the proper permissions.
+3. Generate a new install config
+`openshift-install create manifests --dir=/path/to/cluster/dir`
+4. The following should then appear.
+![image](https://github.com/user-attachments/assets/43c63e6d-4632-4b99-b706-1049c3d1fc3f)
+5. Follow the instructions to add the control plane node.
