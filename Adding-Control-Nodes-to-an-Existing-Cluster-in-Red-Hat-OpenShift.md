@@ -42,5 +42,7 @@ Depending on the original deployment method (Assisted Installer, IPI, or UPI), t
 3. Generate a new install config
 `openshift-install create manifests --dir=/path/to/cluster/dir`
 4. The following should then appear.
+
 ![image](https://github.com/user-attachments/assets/43c63e6d-4632-4b99-b706-1049c3d1fc3f)
+
 5. Follow the instructions to add the control plane node.
